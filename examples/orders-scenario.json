@@ -1,0 +1,182 @@
+{
+  "records": [
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 13,
+      "drift": 2,
+      "expires": 80,
+      "id": "P13",
+      "inspection_hold": false,
+      "maker": "Quart",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 15,
+      "drift": 1,
+      "expires": 70,
+      "id": "P15",
+      "inspection_hold": false,
+      "maker": "Maro",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 16,
+      "drift": 2,
+      "expires": 85,
+      "id": "P16",
+      "inspection_hold": false,
+      "maker": "Quart",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 18,
+      "drift": 3,
+      "expires": 95,
+      "id": "P18",
+      "inspection_hold": false,
+      "maker": "Maro",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 19,
+      "drift": 2,
+      "expires": 75,
+      "id": "P19",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-00",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-01",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-02",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-03",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-04",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-05",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-06",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-07",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-08",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    },
+    {
+      "contrast": 12,
+      "drift": 0,
+      "expires": 90,
+      "id": "P12-EXTRA-09",
+      "inspection_hold": false,
+      "maker": "Selene",
+      "revision": 1,
+      "ticket": "OP-11",
+      "tray": 65
+    }
+  ],
+  "today": 50,
+  "tray": 65
+}

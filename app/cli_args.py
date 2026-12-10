@@ -20,6 +20,8 @@ def parser():
     search = commands.add_parser("search", help="Run a query from JSON")
     search.add_argument("input")
     search.add_argument("--observe", action="store_true")
+    plan = commands.add_parser("plan", help="Plan the 甲/乙 shift orders and list uncovered grades")
+    plan.add_argument("input", nargs="?", help="Optional JSON scenario (records/today/tray)")
     preview = commands.add_parser("preview", help="Preview a staged policy on a draft snapshot")
     preview.add_argument("input")
     for name in ("ingest", "stage", "publish", "rollback", "operate"):

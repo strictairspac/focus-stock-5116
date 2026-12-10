@@ -2,6 +2,7 @@ from app import deltas, feedback, inventory, journal, observability, policies, r
 from app.access import Actor
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
+from app.domain import orders
 from app.errors import BusinessError
 from app.jsoncodec import integer, object_value
 import platform
@@ -116,3 +117,10 @@ class CatalogService:
                              "pass": actual == expected, "generation": result["generation"]})
         return {"project": PROFILE["title"], "examples": examples,
                 "passed": sum(example["pass"] for example in examples)}
+
+    def plan(self, payload=None):
+        """班次配片规划：输出甲/乙单完整方案与 11–20 级准缺口清单。
+
+        纯领域计算，不依赖已发布库；``payload`` 可覆盖场景记录与冲印日。
+        """
+        return orders.solve(payload)

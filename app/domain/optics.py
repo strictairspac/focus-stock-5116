@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from itertools import combinations
+
+from .planner import select_plan
 
 
 def grid_number(value, label, low, high):
@@ -28,14 +29,10 @@ class Filter:
 
 
 def choose(candidates, size, low, high, today, policy):
-    def score(items):
-        levels = {item.contrast for item in items}
-        brands = {item.maker for item in items}
-        covered = sum(1 for point in range(low, high + 1) if any(abs(point - level) <= 1 for level in levels))
-        useful = sum(item.expires - today <= policy["freshness_window"] for item in items)
-        return (-(covered * 10 + len(brands) * policy["maker_gain"]), -useful, sum(item.drift for item in items),
-                tuple(item.key for item in items))
-    pool = sorted(candidates, key=lambda item: (item.drift, item.expires, item.key))[:policy["pool"]]
-    options = (items for n in range(1, min(size, len(pool)) + 1) for items in combinations(pool, n)
-               if len({item.contrast for item in items}) == len(items))
-    return min(options, key=score, default=())
+    """三孔托架配片入口：覆盖优先、厂家分散、临期优先、漂移最小。
+
+    具体的有界等级归组与枚举见 :mod:`app.domain.planner`。旧的“先截断
+    pool 再枚举组合”会被大量同标号重复片淹没候选池，导致整段等级无人覆盖；
+    新实现按反差等级归组，保证每个覆盖段都有代表片参与优化。
+    """
+    return select_plan(candidates, size, low, high, today, policy)

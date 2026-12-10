@@ -18,8 +18,13 @@ python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.jso
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
+python3 -m app plan
+python3 -m app plan examples/orders-scenario.json
 python3 -m unittest
 ```
+
+`plan` 输出甲单（11–19 级）与乙单（12–20 级）在三孔托架下的完整配片
+方案，以及 11–20 级范围内的准缺口清单。
 
 正常样例首条结果为 `OP-A2`。异常样例命令报告结构化输入错误。
 可在已配置 pytest 的测试环境中运行 `pytest -q`。
@@ -31,6 +36,39 @@ python3 -m unittest
 - 在三孔托架内优化覆盖。
 - 按试条记录撤回漂移藏品。
 - 复查同等级替代滤片。
+
+## 班次配片场景（甲单 / 乙单）
+
+甲单要印 11–19 级，乙单要印 12–20 级，共用一副三孔托架（每单最多 3
+片）。每片标号为 `c`，可印 `c-1、c、c+1` 三级。架旁合格片标号为
+12、13、15、16、18、19；补进 10 张同款 12 级片后，12 级片共 11 张。
+
+旧配片先按质量排序再截取 `policy.pool=12` 张候选，11 张同标号 12 级片
+占满池位，覆盖段代表片（18、19 等）进不了枚举，配单退化成只覆盖
+11–16 级。`app/domain/planner.py` 改为**按反差等级归组**：同一等级的
+重复片共享同一覆盖区间，每个等级只保留质量最优的一张代表片，再在等级
+组合上按“覆盖点数 → 连续覆盖（内部不留洞）→ 厂家分散 → 临期优先 →
+漂移 → 编号”的次序求最优，候选再多也不会淹没覆盖段。
+
+修复后的准确结论（`python3 -m app plan` 可复核）：
+
+| 订单 | 区间 | 三孔配片标号 | 结果 | 在 11–20 全段内的缺口 |
+|---|---|---|---|---|
+| 甲单（赶邮车） | 11–19 | 12 + 15 + 18 | 完整覆盖，`uncovered=[]` | `[20]`（仅 19 级片覆盖 20） |
+| 乙单（赶评样） | 12–20 | 13 + 16 + 19 | 完整覆盖，`uncovered=[]` | `[11]`（仅 12 级片覆盖 11） |
+
+- 10 张同款 12 级补片与原 12 级片覆盖区间完全相同，不增加任何可印
+  等级；库内全部合格片的标号并集覆盖 11–20 全部十级，`library_union_gap`
+  为 `[]`。
+- 一副三孔托架一班只装一个三联、本班只够印一单，因此排甲单时本轮唯一
+  印不到 20 级，排乙单时唯一印不到 11 级；不存在一副三孔配片同时完整
+  覆盖甲、乙两单。
+- 规模与并发约束由 `tests/test_order_scenario.py` 锁定：2000 张同盘径
+  片时 `evaluate` 取单峰值新增内存约 0.43 MiB（上限 2 MiB，tracemalloc
+  实测断言）；下架与取单并发不报错且配片始终成立；下架发布生效后的新
+  单通过发布代次快照避开 `inspection_hold` 滤片；同一下架单以同一
+  `Idempotency-Key` 重试（含并发重试）读回原结果，只产生一次下架、
+  一条审计和一次序号推进。
 
 ## HTTP 服务
 
@@ -70,8 +108,11 @@ app/                  Python 应用入口、命令和 HTTP 服务
     engine.py       在线检索、推荐或答案选择
     workflow.py     业务变更校验及生成记录变更
     optics.py        查询和写入共用的业务规则
+    planner.py       三孔托架按等级归组的有界覆盖规划
+    orders.py        甲/乙班次场景、完整配片与准缺口报告
 tests/               unittest 业务规则、并发、发布与端到端测试
-examples/            正常查询、异常查询和上线操作 JSON
+  test_order_scenario.py  甲/乙单配片、2MiB 内存、并发下架与幂等重试
+examples/            正常查询、异常查询、上线操作与班次场景 JSON
 docs/                HTTP 合约和发布运行说明
 Dockerfile           固定到 Python 3.11.2 的基础镜像
 compose.yaml         API 服务和 SQLite 命名卷
